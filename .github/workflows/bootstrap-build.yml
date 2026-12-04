@@ -37,15 +37,14 @@ jobs:
                       raise SystemExit(f"Unsafe archive path: {item.filename}")
               z.extractall(destination)
           for item in destination.iterdir():
+              # The GitHub App token cannot push workflow files; the bootstrap workflow stays managed separately.
+              if item.name == ".github":
+                  continue
               target = Path(item.name)
-              if target.exists() and target.is_dir() and item.is_dir():
-                  import shutil
-                  shutil.copytree(item, target, dirs_exist_ok=True)
-              elif item.is_dir():
-                  import shutil
+              import shutil
+              if item.is_dir():
                   shutil.copytree(item, target, dirs_exist_ok=True)
               else:
-                  import shutil
                   shutil.copy2(item, target)
           PY
           rm -rf .revo-source-import
