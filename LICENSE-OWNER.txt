@@ -1,0 +1,10 @@
+REVO Download Phone
+
+Owner of original project code, original UI work, and supplied REVO brand assets:
+RAFAT HAMED
+
+Copyright notice for original project materials:
+© 2026 RAFAT HAMED. All rights reserved.
+
+This notice does not transfer ownership of Android, Google, GitHub, websites,
+third-party libraries, or any third-party content accessed through the browser.
